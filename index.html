@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raízes do Amanhã - C.E. Ernestina W.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">🌿</div>
+                <div>
+                    <h2>C.E. Ernestina W.</h2>
+                    <span>Antônio Olinto - PR</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" onclick="switchTab('painel')">📊 Painel</a>
+                <a href="#" class="nav-item" onclick="switchTab('agroecologia')">🌱 Agroecologia</a>
+                <a href="#" class="nav-item" onclick="switchTab('licoes')">📚 Lições</a>
+                <a href="#" class="nav-item" onclick="switchTab('materiais')">📂 Materiais de Apoio</a>
+                <a href="#" class="nav-item" onclick="switchTab('desafios')">🏆 Desafios Agrinho 2026</a>
+                <a href="#" class="nav-item" onclick="switchTab('progresso')">📈 Meu Progresso</a>
+            </nav>
+
+            <div class="sidebar-card-agrinho">
+                <h4>AGRINHO 2026</h4>
+                <p>Cultivando ideias, transformando o futuro!</p>
+                <div class="avatar-group">
+                    <span class="avatar">🧑‍🌾</span>
+                    <span class="avatar">👩‍🌾</span>
+                </div>
+                <button class="btn-sidebar-action">Quero Participar</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="notification-area">
+                    <span class="bell-icon">🔔<mark class="badge">2</mark></span>
+                    <div class="user-pill">🟢 Olá, Escola!</div>
+                </div>
+            </header>
+
+            <div id="tab-painel" class="tab-content">
+                <section class="hero-banner">
+                    <div class="hero-text">
+                        <h1>Raízes do Amanhã</h1>
+                        <h3>C. E. ERNESTINA W. DA SILVEIRA | ANTÔNIO OLINTO - PR</h3>
+                        <div class="highlight-box">
+                            <p>Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente.</p>
+                        </div>
+                        <p class="hero-desc">No interior de Antônio Olinto, a agricultura familiar impulsiona a nossa comunidade. Nós, estudantes do Ensino Fundamental e Médio, desenvolvemos este painel para avaliar e sugerir melhorias sustentáveis baseadas nas diretrizes ambientais.</p>
+                    </div>
+                    <div class="hero-badges">
+                        <span class="badge-item">🌾 Produção Consciente</span>
+                        <span class="badge-item">🌧️ Meio Ambiente Preservado</span>
+                        <span class="badge-item">👥 Comunidade Fortalecida</span>
+                        <span class="badge-item">⏳ Futuro Sustentável</span>
+                    </div>
+                </section>
+
+                <div class="dashboard-grid">
+                    <section class="dashboard-card">
+                        <div class="card-header-icon">
+                            <h3>⚙️ Simulador de Diagnóstico Agro-Ambiental</h3>
+                            <p class="section-desc">Selecione as práticas atuais da propriedade rústica para analisar o desempenho:</p>
+                        </div>
+
+                        <form id="simulador-form">
+                            <div class="form-control">
+                                <label>🌾 1. Manejo do Solo</label>
+                                <select id="solo" class="custom-select">
+                                    <option value="alto">Plantio Direto & Rotação de Culturas</option>
+                                    <option value="medio">Cultivo Mínimo com Gradeamento Esporádico</option>
+                                    <option value="baixo">Arado Convencional & Monocultura Contínua</option>
+                                </select>
+                            </div>
+
+                            <div class="form-control">
+                                <label>💧 2. Recursos Hídricos (APP)</label>
+                                <select id="agua" class="custom-select">
+                                    <option value="alto">Preservação total da Mata Ciliar e Nascentes</option>
+                                    <option value="medio">Acesso controlado do gado aos cursos d'água</option>
+                                    <option value="baixo">Ausência de mata ciliar e degradação de fontes</option>
+                                </select>
+                            </div>
+
+                            <div class="form-control">
+                                <label>🧪 3. Manejo de Insumos</label>
+                                <select id="insumos" class="custom-select">
+                                    <option value="alto">Tríplice lavagem e devolução correta de embalagens</option>
+                                    <option value="medio">Uso de EPIs mas descarte irregular de sobras</option>
+                                    <option value="baixo">Uso intensivo de defensivos sem critérios técnicos</option>
+                                </select>
+                            </div>
+
+                            <div class="form-control">
+                                <label>🐾 4. Biodiversidade & Fauna</label>
+                                <select id="biodiversidade" class="custom-select">
+                                    <option value="alto">Manutenção de corredores ecológicos e reserva legal</option>
+                                    <option value="medio">Presença de árvores isoladas nas pastagens</option>
+                                    <option value="baixo">Desmatamento total para expansão da lavoura</option>
+                                </select>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="dashboard-card">
+                        <div class="card-header-icon">
+                            <h3>📊 Resultado do Diagnóstico</h3>
+                            <p class="section-desc">Métricas calculadas em tempo real com base nas diretrizes do campo:</p>
+                        </div>
+
+                        <div class="results-box">
+                            <div class="score-container">
+                                <div>
+                                    <span class="score-label">PONTUAÇÃO GERAL</span>
+                                    <div class="score-display"><span id="pontos-valor">--</span><span class="total-base">/100</span></div>
+                                </div>
+                                <span id="status-badge" class="badge-status wait">AGUARDANDO AÇÃO</span>
+                            </div>
+
+                            <div class="progress-group">
+                                <div class="progress-info">
+                                    <span>Práticas de Cultivo</span>
+                                    <span id="pct-cultivo">0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div id="bar-cultivo" class="progress-bar-fill" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="progress-group">
+                                <div class="progress-info">
+                                    <span>Conservação Ambiental</span>
+                                    <span id="pct-ambiental">0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div id="bar-ambiental" class="progress-bar-fill" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="progress-group">
+                                <div class="progress-info">
+                                    <span>Gestão & Sociedade</span>
+                                    <span id="pct-gestao">0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div id="bar-gestao" class="progress-bar-fill" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="dashboard-card" style="margin-top: 2rem;">
+                    <div class="card-header-icon">
+                        <h3>📂 Biblioteca de Arquivos e Guias Práticos</h3>
+                        <p class="section-desc">Acesse e faça o download de manuais técnicos oficiais para expandir o conhecimento do campo:</p>
+                    </div>
+
+                    <div class="materials-list">
+                        <div class="material-row">
+                            <div class="material-meta">
+                                <span class="file-icon pdf">📄</span>
+                                <div>
+                                    <h4>Cartilha do Solo Vivo 2026.pdf</h4>
+                                    <p>Manual prático completo da Embrapa sobre microrganismos benéficos, palhada de proteção e adubação orgânica.</p>
+                                </div>
+                            </div>
+                            <a href="https://www.infoteca.cnptia.embrapa.br/bitstream/doc/498802/1/doc90.pdf" target="_blank" class="btn-download">Baixar PDF 📥</a>
+                        </div>
+
+                        <div class="material-row">
+                            <div class="material-meta">
+                                <span class="file-icon video">🎥</span>
+                                <div>
+                                    <h4>Videoaula: Recuperação de Minas d'Água</h4>
+                                    <p>Vídeo prático demonstrando o cercamento de Áreas de Preservação Permanente e medições volumétricas de nascentes.</p>
+                                </div>
+                            </div>
+                            <a href="https://youtube.com/shorts/FHraCDyIhrI?si=nQWpTg8aAR6qLqGH" target="_blank" class="btn-watch">Assistir Aula 🔗</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
