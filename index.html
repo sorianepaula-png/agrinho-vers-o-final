@@ -18,22 +18,18 @@
             </div>
             
             <nav class="nav-menu">
-                <a href="#" class="nav-item active" onclick="switchTab('painel')">📊 Painel</a>
-                <a href="#" class="nav-item" onclick="switchTab('agroecologia')">🌱 Agroecologia</a>
-                <a href="#" class="nav-item" onclick="switchTab('licoes')">📚 Lições</a>
-                <a href="#" class="nav-item" onclick="switchTab('materiais')">📂 Materiais de Apoio</a>
-                <a href="#" class="nav-item" onclick="switchTab('desafios')">🏆 Desafios Agrinho 2026</a>
-                <a href="#" class="nav-item" onclick="switchTab('progresso')">📈 Meu Progresso</a>
+                <a href="#" id="menu-painel" class="nav-item active" onclick="switchTab('painel')">📊 Painel</a>
+                <a href="#" id="menu-agroecologia" class="nav-item" onclick="switchTab('agroecologia')">🌱 Agroecologia</a>
+                <a href="#" id="menu-licoes" class="nav-item" onclick="switchTab('licoes')">📚 Lições</a>
+                <a href="#" id="menu-materiais" class="nav-item" onclick="switchTab('materiais')">📂 Materiais de Apoio</a>
+                <a href="#" id="menu-desafios" class="nav-item" onclick="switchTab('desafios')">🏆 Desafios Agrinho 2026</a>
+                <a href="#" id="menu-progresso" class="nav-item" onclick="switchTab('progresso')">📈 Meu Progresso</a>
             </nav>
 
             <div class="sidebar-card-agrinho">
                 <h4>AGRINHO 2026</h4>
                 <p>Cultivando ideias, transformando o futuro!</p>
-                <div class="avatar-group">
-                    <span class="avatar">🧑‍🌾</span>
-                    <span class="avatar">👩‍🌾</span>
-                </div>
-                <button class="btn-sidebar-action">Quero Participar</button>
+                <button class="btn-sidebar-action">Projeto Ativo</button>
             </div>
         </aside>
 
@@ -45,7 +41,7 @@
                 </div>
             </header>
 
-            <div id="tab-painel" class="tab-content">
+            <div id="tab-painel" class="tab-content active">
                 <section class="hero-banner">
                     <div class="hero-text">
                         <h1>Raízes do Amanhã</h1>
@@ -53,7 +49,7 @@
                         <div class="highlight-box">
                             <p>Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente.</p>
                         </div>
-                        <p class="hero-desc">No interior de Antônio Olinto, a agricultura familiar impulsiona a nossa comunidade. Nós, estudantes do Ensino Fundamental e Médio, desenvolvemos este painel para avaliar e sugerir melhorias sustentáveis baseadas nas diretrizes ambientais.</p>
+                        <p class="hero-desc">No interior de Antônio Olinto, a agricultura familiar impulsiona a nossa comunidade. Desenvolvemos este painel para avaliar e sugerir melhorias sustentáveis baseadas nas diretrizes ambientais.</p>
                     </div>
                     <div class="hero-badges">
                         <span class="badge-item">🌾 Produção Consciente</span>
@@ -65,10 +61,8 @@
 
                 <div class="dashboard-grid">
                     <section class="dashboard-card">
-                        <div class="card-header-icon">
-                            <h3>⚙️ Simulador de Diagnóstico Agro-Ambiental</h3>
-                            <p class="section-desc">Selecione as práticas atuais da propriedade rústica para analisar o desempenho:</p>
-                        </div>
+                        <h3>⚙️ Simulador de Diagnóstico Agro-Ambiental</h3>
+                        <p class="section-desc">Selecione as práticas atuais da propriedade rústica para analisar o desempenho:</p>
 
                         <form id="simulador-form">
                             <div class="form-control">
@@ -110,10 +104,8 @@
                     </section>
 
                     <section class="dashboard-card">
-                        <div class="card-header-icon">
-                            <h3>📊 Resultado do Diagnóstico</h3>
-                            <p class="section-desc">Métricas calculadas em tempo real com base nas diretrizes do campo:</p>
-                        </div>
+                        <h3>📊 Resultado do Diagnóstico</h3>
+                        <p class="section-desc">Métricas calculadas em tempo real com base nas diretrizes do campo:</p>
 
                         <div class="results-box">
                             <div class="score-container">
@@ -125,66 +117,104 @@
                             </div>
 
                             <div class="progress-group">
-                                <div class="progress-info">
-                                    <span>Práticas de Cultivo</span>
-                                    <span id="pct-cultivo">0%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div id="bar-cultivo" class="progress-bar-fill" style="width: 0%;"></div>
-                                </div>
+                                <div class="progress-info"><span>Práticas de Cultivo</span><span id="pct-cultivo">0%</span></div>
+                                <div class="progress-bar-bg"><div id="bar-cultivo" class="progress-bar-fill"></div></div>
                             </div>
 
                             <div class="progress-group">
-                                <div class="progress-info">
-                                    <span>Conservação Ambiental</span>
-                                    <span id="pct-ambiental">0%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div id="bar-ambiental" class="progress-bar-fill" style="width: 0%;"></div>
-                                </div>
+                                <div class="progress-info"><span>Conservação Ambiental</span><span id="pct-ambiental">0%</span></div>
+                                <div class="progress-bar-bg"><div id="bar-ambiental" class="progress-bar-fill"></div></div>
                             </div>
 
                             <div class="progress-group">
-                                <div class="progress-info">
-                                    <span>Gestão & Sociedade</span>
-                                    <span id="pct-gestao">0%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div id="bar-gestao" class="progress-bar-fill" style="width: 0%;"></div>
-                                </div>
+                                <div class="progress-info"><span>Gestão & Sociedade</span><span id="pct-gestao">0%</span></div>
+                                <div class="progress-bar-bg"><div id="bar-gestao" class="progress-bar-fill"></div></div>
                             </div>
                         </div>
                     </section>
                 </div>
+            </div>
 
-                <section class="dashboard-card" style="margin-top: 2rem;">
-                    <div class="card-header-icon">
-                        <h3>📂 Biblioteca de Arquivos e Guias Práticos</h3>
-                        <p class="section-desc">Acesse e faça o download de manuais técnicos oficiais para expandir o conhecimento do campo:</p>
+            <div id="tab-agroecologia" class="tab-content">
+                <section class="dashboard-card">
+                    <h3>🌱 Práticas Agroecológicas Essenciais</h3>
+                    <p class="section-desc">Conheça os pilares aplicados em Antônio Olinto para manter a terra fértil.</p>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h4>🔄 Rotação de Culturas</h4>
+                            <p>Alternar espécies melhora a estrutura biológica do solo e quebra o ciclo de pragas naturais sem defensivos pesados.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>🌿 Adubação Verde</h4>
+                            <p>O uso de leguminosas fixa o nitrogênio diretamente na terra, reduzindo gastos e evitando contaminações químicas.</p>
+                        </div>
                     </div>
+                </section>
+            </div>
 
+            <div id="tab-licoes" class="tab-content">
+                <section class="dashboard-card">
+                    <h3>📚 Trilha Pedagógica do Campo</h3>
+                    <p class="section-desc">O que nossa turma aprendeu durante as aulas teóricas e práticas em 2026:</p>
+                    <div class="timeline">
+                        <div class="timeline-step">
+                            <strong>Módulo 1:</strong> Diagnóstico da Propriedade Rústica e Mapeamento de Riscos Erosivos.
+                        </div>
+                        <div class="timeline-step">
+                            <strong>Módulo 2:</strong> Programação e Lógica Aplicada a Soluções Tecnológicas Rurais na Alura.
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="tab-materiais" class="tab-content">
+                <section class="dashboard-card">
+                    <h3>📂 Biblioteca de Arquivos e Guias Práticos</h3>
+                    <p class="section-desc">Faça o download de conteúdos oficiais de referência técnica:</p>
                     <div class="materials-list">
                         <div class="material-row">
                             <div class="material-meta">
-                                <span class="file-icon pdf">📄</span>
+                                <span class="file-icon">📄</span>
                                 <div>
                                     <h4>Cartilha do Solo Vivo 2026.pdf</h4>
-                                    <p>Manual prático completo da Embrapa sobre microrganismos benéficos, palhada de proteção e adubação orgânica.</p>
+                                    <p>Manual prático da Embrapa sobre microrganismos benéficos e proteção do solo rústico.</p>
                                 </div>
                             </div>
                             <a href="https://www.infoteca.cnptia.embrapa.br/bitstream/doc/498802/1/doc90.pdf" target="_blank" class="btn-download">Baixar PDF 📥</a>
                         </div>
-
                         <div class="material-row">
                             <div class="material-meta">
-                                <span class="file-icon video">🎥</span>
+                                <span class="file-icon">🎥</span>
                                 <div>
                                     <h4>Videoaula: Recuperação de Minas d'Água</h4>
-                                    <p>Vídeo prático demonstrando o cercamento de Áreas de Preservação Permanente e medições volumétricas de nascentes.</p>
+                                    <p>Vídeo demonstrativo sobre preservação de Áreas de Preservação Permanente (APP).</p>
                                 </div>
                             </div>
                             <a href="https://youtube.com/shorts/FHraCDyIhrI?si=nQWpTg8aAR6qLqGH" target="_blank" class="btn-watch">Assistir Aula 🔗</a>
                         </div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="tab-desafios" class="tab-content">
+                <section class="dashboard-card">
+                    <h3>🏆 Missão Agrinho 2026</h3>
+                    <p class="section-desc">Atividades escolares em desenvolvimento para engajar a comunidade estudantil:</p>
+                    <ul class="task-list">
+                        <li>🟩 <strong>Desenvolvimento Web:</strong> Criação desta interface reativa para cálculo de impacto ecológico.</li>
+                        <li>🟨 <strong>Conscientização Local:</strong> Apresentação do painel digital e distribuição da cartilha da Embrapa para produtores locais.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <div id="tab-progresso" class="tab-content">
+                <section class="dashboard-card">
+                    <h3>📈 Evolução das Unidades</h3>
+                    <p class="section-desc">Acompanhamento dos requisitos obrigatórios do edital de programação:</p>
+                    <div class="progress-badge-container">
+                        <span class="p-badge done">✔ Unidade 1 Alura Concluída</span>
+                        <span class="p-badge done">✔ Unidade 2 Alura Concluída</span>
+                        <span class="p-badge current">🚀 Projeto Front-End Postado</span>
                     </div>
                 </section>
             </div>
